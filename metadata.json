@@ -1,0 +1,6 @@
+{
+  "name": "NexusOS",
+  "description": "Multi-platform virtual OS optimized for Android, iOS, Xbox, Mac, and PC. Features responsive UI, touch-first inputs, and controller-ready spatial navigation.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": []
+}

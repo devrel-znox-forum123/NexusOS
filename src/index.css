@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --taskbar-height: 48px;
+  --taskbar-height-mobile: 56px;
+  --desktop-icon-size: 72px;
+}
+
+@layer base {
+  * {
+    @apply border-white/5 outline-none cursor-default;
+  }
+  
+  /* Selectable text only where needed */
+  .selectable {
+    @apply select-text cursor-text;
+  }
+
+  body {
+    @apply bg-black text-white overflow-hidden select-none antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Focus states for Keyboard/Xbox Controller Navigation */
+  :focus-visible {
+    @apply ring-4 ring-blue-500/50 ring-offset-4 ring-offset-black outline-none transition-all;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Specific optimizations for different devices */
+@media (max-width: 768px) {
+  :root {
+    --taskbar-height: var(--taskbar-height-mobile);
+  }
+}
+
+.desktop-grid {
+  grid-template-columns: repeat(auto-fill, var(--desktop-icon-size)) !important;
+  grid-auto-rows: var(--desktop-icon-size) !important;
+  grid-flow: column !important;
+  gap: 0.75rem !important;
+  padding: 1rem !important;
+}
+
+/* Scrollbar styles for desktop feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+
+/* Support for very small screens (Keypad Phones) */
+@media (max-width: 320px) {
+  .desktop-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+  .text-xs {
+    font-size: 0.6rem !important;
+  }
+}
